@@ -1,4 +1,4 @@
-const CACHE='bio-match-v1.2.2';
+const CACHE='bio-match-v1.2.3';
 const ROOT=new URL('./',self.location.href), URLS=['index.html','questions.csv'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{let c=await caches.open(CACHE);await Promise.all(URLS.map(async u=>{let r=await fetch(u,{cache:'reload'});if(!r.ok)throw Error('Install failed');await c.put(u,r)}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('bio-match-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
